@@ -462,3 +462,46 @@ fieldset{border:0;padding:0;min-width:0}
 .ev-vaga::after{content:"";width:clamp(34px,4vw,64px);aspect-ratio:1;border-radius:50%;background:var(--coral);transition:scale .7s var(--saida);transform-origin:50% 50%}
 .ev-vaga span{position:relative;z-index:1}
 @media (hover:hover){.ev-vaga:hover::after{scale:1.5}}
+
+/* ---------- serviços: figurinhas que saltam do rodapé ---------- */
+.col-fig{position:absolute;inset:0;overflow:clip;pointer-events:none}
+.col-in{position:relative;z-index:1}
+.col-fig img{position:absolute;left:50%;bottom:0;max-width:none;width:auto;height:var(--alt);translate:-50% var(--desce,14%);scale:var(--esc,.8);transform-origin:50% 100%;transition:translate .8s var(--mola),scale .8s var(--mola),rotate .8s var(--mola)}
+.col.on .col-fig img{translate:-50% var(--sobe,3%);scale:1}
+.gente3{--alt:60%;--desce:9%;--sobe:5%;--esc:.92}
+.gente3 img:nth-child(1){left:calc(50% - 6px)}
+.gente3 img:nth-child(2){left:calc(50% + 6px)}
+.col.on .gente3 img:nth-child(1){left:50%;translate:-128% 5%;rotate:-3deg}
+.col.on .gente3 img:nth-child(2){left:50%;translate:30% 5%;rotate:3deg}
+.gelo{--alt:46%;--desce:-6%;--sobe:-6%;--esc:.56}
+.col.on .gelo img{rotate:-4deg}
+.festa{--alt:62%;--esc:.72;--desce:4%;--sobe:2%}
+.col.on .festa img{rotate:3deg}
+.maos{--alt:58%;--esc:.76;--desce:4%;--sobe:-3%}
+.col.on .maos img{rotate:-4deg}
+.joia{--alt:62%;--desce:20%;--sobe:4%;--esc:.92}
+.col.on .joia img{rotate:-7deg}
+@media (min-width:901px){
+  .cols--abre{height:min(760px,86svh)}
+  .cols--abre .col h3{font-size:clamp(1.02rem,1.95vw,2.3rem);letter-spacing:-.05em;transform-origin:0 100%;transition:scale .7s var(--mola);width:max-content}
+  .cols--abre .col.on{flex-grow:2.3}
+  .cols--abre .col.on h3{scale:1.35}
+  .cols--abre .col p{width:clamp(210px,24vw,390px);font-size:clamp(1rem,1.3vw,1.3rem);line-height:1.35;font-weight:500}
+}
+@media (max-width:900px){
+  .cols--abre .col{flex:0 0 auto;min-height:104px;justify-content:center;transition:min-height .6s var(--saida)}
+  .cols--abre .col.on{min-height:212px}
+  .cols--abre .col h3{font-size:1.5rem}
+  .cols--abre .col p{width:min(44vw,340px)}
+  .cols--abre .col.on p{max-height:190px}
+  .cols--abre .col-in{width:auto}
+  .col-fig{left:auto;width:33%}
+  .col-fig img{height:var(--altm,150px)}
+  .gente3{--altm:225px;--desce:56%;--sobe:16%}
+  .col.on .gente3 img:nth-child(1){translate:-88% 20%}
+  .col.on .gente3 img:nth-child(2){translate:-12% 20%}
+  .gelo{--altm:104px;--esc:.72}
+  .festa{--altm:168px;--desce:22%}
+  .maos{--altm:150px;--desce:8%}
+  .joia{--altm:176px;--desce:34%}
+}
